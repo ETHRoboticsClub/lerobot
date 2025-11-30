@@ -124,8 +124,8 @@ def init_keyboard_listener():
     where mouse listening is not possible.
 
     Mouse controls:
-        - Right click: Exit current episode/reset early and move to next
-        - Left click: Cancel current episode and rerecord it
+        - Left click: Exit current episode/reset early and move to next
+        - Right click: Cancel current episode and rerecord it
         - Middle click: Stop the entire recording session
 
     Returns:
@@ -154,11 +154,11 @@ def init_keyboard_listener():
             return
 
         try:
-            if button == mouse.Button.right:
-                print("Right mouse button clicked. Exiting loop...")
+            if button == mouse.Button.left:
+                print("Left mouse button clicked. Exiting loop...")
                 events["exit_early"] = True
-            elif button == mouse.Button.left:
-                print("Left mouse button clicked. Exiting loop and rerecord the last episode...")
+            elif button == mouse.Button.right:
+                print("Right mouse button clicked. Exiting loop and rerecord the last episode...")
                 events["rerecord_episode"] = True
                 events["exit_early"] = True
             elif button == mouse.Button.middle:
